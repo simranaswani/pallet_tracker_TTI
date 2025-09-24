@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { format } from 'date-fns';
-import { Package, Clock, Plus, ArrowRight } from 'lucide-react';
+import { Package, Clock, Plus, ArrowRight, DoorOpen, MapPin } from 'lucide-react';
 import PalletTimeline from './PalletTimeline';
 import AddPalletModal from './AddPalletModal';
 import AddEventModal from './AddEventModal';
@@ -10,7 +10,17 @@ import AddEventModal from './AddEventModal';
 interface PalletEvent {
   type: 'Unloaded' | 'Pre-Staging' | 'Wrapping' | 'Staging' | 'Failed';
   timestamp: Date;
+  source: string;
+  doorId?: string;
+  doorName?: string;
   notes?: string;
+  confidence?: number;
+  boundingBox?: {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+  };
 }
 
 interface Pallet {
@@ -65,6 +75,15 @@ export default function PalletList({ pallets, onPalletUpdate }: PalletListProps)
       default:
         return null;
     }
+  };
+
+  const getCurrentDoor = (pallet: Pallet) => {
+    // Get the most recent event with door information
+    const recentEvent = pallet.events
+      .filter(event => event.doorName)
+      .sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime())[0];
+    
+    return recentEvent?.doorName || 'Unknown';
   };
 
   const handleQuickTransition = async (pallet: Pallet) => {
@@ -132,6 +151,10 @@ export default function PalletList({ pallets, onPalletUpdate }: PalletListProps)
                   <span>
                     {format(new Date(pallet.createdAt), 'MMM dd, HH:mm')}
                   </span>
+                </div>
+                <div className="flex items-center space-x-1 text-sm text-blue-600">
+                  <DoorOpen className="h-4 w-4" />
+                  <span>{getCurrentDoor(pallet)}</span>
                 </div>
               </div>
               

@@ -10,21 +10,33 @@ const samplePallets = [
       {
         type: 'Unloaded',
         timestamp: new Date(Date.now() - 2 * 60 * 60 * 1000),
+        source: 'CAM-001',
+        doorId: 'DOOR-001',
+        doorName: 'Loading Bay A',
         notes: 'Pallet unloaded from truck'
       },
       {
         type: 'Pre-Staging',
         timestamp: new Date(Date.now() - 90 * 60 * 1000), // 90 minutes ago
+        source: 'CAM-003',
+        doorId: 'DOOR-003',
+        doorName: 'Staging Area 1',
         notes: 'Moved to pre-staging area'
       },
       {
         type: 'Wrapping',
         timestamp: new Date(Date.now() - 30 * 60 * 1000), // 30 minutes ago
+        source: 'CAM-005',
+        doorId: 'DOOR-005',
+        doorName: 'Wrapping Station 1',
         notes: 'Wrapping completed'
       },
       {
         type: 'Staging',
         timestamp: new Date(Date.now() - 10 * 60 * 1000), // 10 minutes ago
+        source: 'CAM-004',
+        doorId: 'DOOR-004',
+        doorName: 'Staging Area 2',
         notes: 'Ready for final staging'
       }
     ],
@@ -39,11 +51,17 @@ const samplePallets = [
       {
         type: 'Unloaded',
         timestamp: new Date(Date.now() - 4 * 60 * 60 * 1000),
+        source: 'CAM-002',
+        doorId: 'DOOR-002',
+        doorName: 'Loading Bay B',
         notes: 'Pallet unloaded from truck'
       },
       {
         type: 'Pre-Staging',
         timestamp: new Date(Date.now() - 3.5 * 60 * 60 * 1000),
+        source: 'CAM-003',
+        doorId: 'DOOR-003',
+        doorName: 'Staging Area 1',
         notes: 'Moved to pre-staging area'
       },
       {

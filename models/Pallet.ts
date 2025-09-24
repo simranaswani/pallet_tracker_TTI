@@ -4,6 +4,8 @@ export interface PalletEvent {
   type: 'Unloaded' | 'Pre-Staging' | 'Wrapping' | 'Staging' | 'Failed';
   timestamp: Date;
   source: string; // Camera source (e.g., 'camera_1', 'camera_2')
+  doorId?: string; // Door where the event occurred
+  doorName?: string; // Door name for display
   notes?: string;
   confidence?: number; // CV confidence score (0-1)
   boundingBox?: {
@@ -47,6 +49,12 @@ const PalletEventSchema = new Schema<PalletEvent>({
   source: {
     type: String,
     required: true,
+  },
+  doorId: {
+    type: String,
+  },
+  doorName: {
+    type: String,
   },
   notes: {
     type: String,

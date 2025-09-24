@@ -7,6 +7,7 @@ import PerformanceChart from './PerformanceChart';
 import BottleneckAlerts from './BottleneckAlerts';
 import CVSimulator from './CVSimulator';
 import WrapperKPIs from './WrapperKPIs';
+import DoorsCard from './DoorsCard';
 import { RefreshCw } from 'lucide-react';
 
 interface KPIData {
@@ -39,6 +40,7 @@ export default function Dashboard() {
   const [kpiData, setKpiData] = useState<KPIData | null>(null);
   const [pallets, setPallets] = useState([]);
   const [wrappers, setWrappers] = useState([]);
+  const [doors, setDoors] = useState([]);
   const [loading, setLoading] = useState(true);
   const [lastRefresh, setLastRefresh] = useState(new Date());
   const [showCVSimulator, setShowCVSimulator] = useState(false);
@@ -47,10 +49,11 @@ export default function Dashboard() {
   const fetchData = async () => {
     try {
       setLoading(true);
-      const [kpiResponse, palletsResponse, wrappersResponse] = await Promise.all([
+      const [kpiResponse, palletsResponse, wrappersResponse, doorsResponse] = await Promise.all([
         fetch('/api/kpis'),
         fetch('/api/pallets?limit=20'),
         fetch('/api/wrappers'),
+        fetch('/api/doors'),
       ]);
 
       if (kpiResponse.ok) {
@@ -66,6 +69,11 @@ export default function Dashboard() {
       if (wrappersResponse.ok) {
         const wrappersData = await wrappersResponse.json();
         setWrappers(wrappersData);
+      }
+
+      if (doorsResponse.ok) {
+        const doorsData = await doorsResponse.json();
+        setDoors(doorsData);
       }
     } catch (error) {
       console.error('Error fetching data:', error);
@@ -182,6 +190,9 @@ export default function Dashboard() {
         <>
           {/* KPI Cards */}
           {kpiData && <KPICards data={kpiData} />}
+
+          {/* Doors Card */}
+          <DoorsCard doors={doors} />
 
           {/* Performance Chart */}
           {kpiData && <PerformanceChart trends={kpiData.trends} />}
