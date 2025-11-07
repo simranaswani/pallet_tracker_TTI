@@ -1,7 +1,9 @@
 {
-  "/api/kpis/route": "app/api/kpis/route.js",
+  "/_not-found/page": "app/_not-found/page.js",
   "/page": "app/page.js",
+  "/api/kpis/route": "app/api/kpis/route.js",
   "/api/pallets/route": "app/api/pallets/route.js",
   "/api/wrappers/route": "app/api/wrappers/route.js",
-  "/api/doors/route": "app/api/doors/route.js"
+  "/api/doors/route": "app/api/doors/route.js",
+  "/admin/page": "app/admin/page.js"
 }

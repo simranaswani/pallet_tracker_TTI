@@ -75,7 +75,7 @@ export default function DoorsCard({ doors }: DoorsCardProps) {
   const occupiedDoors = doors.filter(door => door.isOccupied).length;
 
   return (
-    <div className="card">
+    <div className="card h-[28rem] flex flex-col">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center space-x-2">
           <DoorOpen className="h-5 w-5 text-gray-600" />
@@ -108,7 +108,7 @@ export default function DoorsCard({ doors }: DoorsCardProps) {
 
       {/* Blueprint View */}
       {showBlueprint && (
-        <div className="mb-6 p-4 bg-gray-50 rounded-lg">
+        <div className="mb-4 p-4 bg-gray-50 rounded-lg">
           <h3 className="text-lg font-medium text-gray-900 mb-4">Warehouse Layout</h3>
           <div className="relative bg-white border-2 border-gray-200 rounded-lg h-64 overflow-hidden">
             {/* Simple warehouse layout representation */}
@@ -162,7 +162,7 @@ export default function DoorsCard({ doors }: DoorsCardProps) {
       )}
 
       {/* Door List */}
-      <div className="space-y-2">
+      <div className="space-y-2 flex-1 overflow-y-auto min-h-0">
         {doors.map((door) => (
           <div
             key={door._id}

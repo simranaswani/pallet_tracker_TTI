@@ -12,9 +12,9 @@ interface PerformanceChartProps {
 
 export default function PerformanceChart({ trends }: PerformanceChartProps) {
   return (
-    <div className="card">
+    <div className="card h-[28rem] flex flex-col">
       <h3 className="text-lg font-semibold text-gray-900 mb-4">Performance Trends (Last 7 Days)</h3>
-      <div className="h-64">
+      <div className="flex-1 min-h-0">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={trends}>
             <CartesianGrid strokeDasharray="3 3" />
